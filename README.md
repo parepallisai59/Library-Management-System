@@ -1,294 +1,260 @@
-# 📚 Library Management System
+# Library Management System
 
-A web-based Library Management System built using **Java, Spring Boot, Spring Security, Spring Data JPA, and MySQL**. It simplifies library operations by providing a centralized platform for managing books, users, and book issue records.
+## Project Overview
 
-The application provides separate Admin and User experiences with role-based access control, helping organize library activities through a web interface.
+The Library Management System is a web-based application developed using Java and Spring Boot to simplify and organize library operations. It provides a centralized platform for managing books, users, and book issue records.
 
-## 🌐 Live Application
+The application has two main user roles: Admin and User. Administrators can manage library records, while registered users can access the system through their accounts. The application uses MySQL to store information and Spring Data JPA to perform database operations.
 
-**Live Demo:** https://library-management-1-ty4o.onrender.com
+**Live Application:** https://library-management-1-ty4o.onrender.com
 
 **GitHub Repository:** https://github.com/parepallisai59/Library-Management-System
 
-> The application is hosted on Render's free plan. The first request after inactivity may take some time because the service can spin down.
+## Problem Statement
 
----
+Managing library operations manually can become difficult as the number of books and users increases. Maintaining book records, tracking issued books, managing user information, and handling administrative activities require time and proper organization.
 
-## 🎯 Problem Statement
+Manual record-keeping can also lead to duplicate entries, outdated information, and difficulties in tracking library transactions.
 
-Managing a library manually or through disconnected records can create several operational difficulties:
+This project addresses these challenges by providing a centralized digital system that helps organize book information, user accounts, and issue records.
 
-- Maintaining book information and records manually is time-consuming.
-- Tracking book issues and returns becomes difficult as the number of users increases.
-- Managing user information separately from book records can lead to inconsistencies.
-- Administrators need a centralized way to manage library operations.
-- Users need a convenient way to access library services without depending entirely on manual assistance.
+## Proposed Solution
 
-## 💡 Proposed Solution
+The Library Management System provides a web-based platform where administrators and users can access different functionalities based on their roles.
 
-The Library Management System provides a centralized web application that digitizes important library operations.
+It reduces the need for maintaining separate manual records by storing library information in a MySQL database. The backend processes user requests, performs the required operations, and returns the results through the web interface.
 
-It allows administrators to manage books and library users, while registered users can access their accounts and interact with the library system.
+The application follows a layered architecture to separate request handling, business logic, and database operations.
 
-By combining a Java-based backend with a relational database, the application maintains structured records and makes library operations easier to manage.
+## Features
 
-## ✨ Key Features
+### 1. Admin Management
 
-### 👨‍💼 1. Admin Dashboard
+The Admin module provides access to administrative operations.
 
-The Admin module provides administrative access to library operations.
-
-- Admin authentication and login.
-- Manage book records.
-- Add new books.
-- View existing books.
-- Update book information.
+- Admin login and authentication.
+- Dedicated Admin dashboard.
+- Add new books to the library.
+- View available book records.
+- Update existing book information.
 - Delete book records.
 - Manage library-related issue records.
-- Access administrative functionality through a dedicated dashboard.
 
-### 👤 2. User Dashboard
+### 2. User Management
 
-The User module provides registered users with access to the application.
+The User module allows individuals to access the application through their accounts.
 
-- User registration.
-- Secure login.
-- Personalized user dashboard.
-- Access library-related information.
-- Interact with the library system using a user account.
+- New user registration.
+- User login and authentication.
+- Dedicated User dashboard.
+- Access to library-related information.
+- User account management.
 
-### 📖 3. Book Management
+### 3. Book Management
 
-The application supports CRUD operations for managing book information.
+The application supports CRUD operations for maintaining book records.
 
-- **Create:** Add new book records.
-- **Read:** Retrieve and view book information.
-- **Update:** Modify existing book details.
-- **Delete:** Remove book records.
+- Create new book records.
+- Retrieve and view book information.
+- Update existing book details.
+- Delete book records.
 
-### 🔄 4. Book Issue Management
+These operations help administrators maintain organized and updated library information.
 
-The application includes a dedicated issue-management module.
+### 4. Book Issue Management
 
-- Maintain book issue records.
-- Associate issue records with users and books.
+The application includes a separate module for managing book issue records.
+
+- Maintain book issue information.
+- Associate issue records with books and users.
 - Process book issue-related operations.
-- Maintain records of book transactions.
+- Store transaction information in the database.
 
-### 🔐 5. Authentication and Security
+### 5. Authentication and Security
+
+Security is an important part of the application.
 
 - Separate Admin and User roles.
-- Spring Security integration.
+- Authentication using Spring Security.
 - Role-based authorization.
-- Protected administrative and user routes.
-- Password encoding using BCrypt.
-- User registration and login functionality.
+- Password encryption using BCrypt.
+- User registration and login.
 - Password reset functionality.
+- Restricted access to protected application routes.
 
-### ⚠️ 6. Exception Handling
+### 6. Exception Handling
 
-- Centralized exception handling.
-- Structured error responses.
-- Improved handling of application errors.
+The application includes centralized exception handling to manage errors and provide structured responses when operations fail.
 
----
+## How the Application Works
 
-## ⚙️ How the Application Works
+The application follows a layered architecture in which each component has a specific responsibility.
 
-The application follows a layered architecture, separating the web interface, request handling, business logic, and database operations.
+**Step 1: User Interaction**
 
-### Application Workflow
+Users access the application through a web browser and interact with the available pages.
 
-1. **Access the application:** Users open the Library Management System through a web browser.
-2. **Authentication:** Users register or log in using their credentials.
-3. **Role verification:** Spring Security checks the user's role and controls access to protected functionality.
-4. **Dashboard access:** Admins and regular users access their respective dashboards.
-5. **Request processing:** The controller receives the request and communicates with the service layer.
-6. **Business logic:** The service layer processes the requested operation.
-7. **Database interaction:** Spring Data JPA communicates with MySQL through repository interfaces.
-8. **Response:** The application returns the processed result to the user interface.
+**Step 2: Authentication**
 
-### Architecture
+Users register or log in using their credentials. Spring Security handles authentication and verifies access permissions.
+
+**Step 3: Role-Based Access**
+
+After authentication, the application identifies whether the account belongs to an Admin or a User and restricts access according to the assigned role.
+
+**Step 4: Request Processing**
+
+The controller receives requests from the frontend and forwards the required operations to the service layer.
+
+**Step 5: Business Logic**
+
+The service layer processes the application logic and communicates with the repository layer.
+
+**Step 6: Database Operations**
+
+Spring Data JPA interacts with the MySQL database to store, retrieve, update, and delete records.
+
+**Step 7: Response**
+
+The application returns the processed information to the frontend, where it is displayed to the user.
+
+## Application Architecture
 
 ```text
-             USER / ADMIN
-                   |
-                   v
-             WEB BROWSER
-                   |
-                   v
-          HTML / CSS / JavaScript
-                   |
-                   v
-          SPRING BOOT APPLICATION
-                   |
-                   v
-          SPRING SECURITY
-          (Authentication &
-           Authorization)
-                   |
-                   v
-             CONTROLLER
-                   |
-                   v
-             SERVICE LAYER
-             (Business Logic)
-                   |
-                   v
-           REPOSITORY LAYER
-            (Spring Data JPA)
-                   |
-                   v
-              MYSQL DATABASE
+             Admin / User
+                  |
+                  v
+              Web Browser
+                  |
+                  v
+          HTML, CSS, JavaScript
+                  |
+                  v
+             Spring Boot
+                  |
+                  v
+            Spring Security
+                  |
+                  v
+              Controller
+                  |
+                  v
+             Service Layer
+                  |
+                  v
+            Repository Layer
+                  |
+                  v
+           Spring Data JPA
+                  |
+                  v
+             MySQL Database
 ```
 
-### Backend Architecture
+## Technologies Used
 
-The backend is organized into separate layers to improve code readability, maintainability, and separation of responsibilities.
-
-| Layer | Responsibility |
-|---|---|
-| Controller | Handles HTTP requests and responses. |
-| Service | Contains application business logic. |
-| Repository | Performs database operations. |
-| Model | Defines database entities. |
-| DTO | Transfers structured data between application components. |
-| Config | Configures application security and related settings. |
-| Exception | Handles application errors centrally. |
-
----
-
-## 🛠️ Technologies Used
-
-### Backend Technologies
+### Backend
 
 | Technology | Purpose |
 |---|---|
-| Java 17 | Core programming language and application logic. |
-| Spring Boot 4.1.1 | Backend application development. |
-| Spring MVC | Handles web requests and controllers. |
-| Spring Security | Authentication and role-based authorization. |
-| Spring Data JPA | Simplifies database operations. |
-| Hibernate | ORM implementation for database interaction. |
-| Maven | Dependency management and project build automation. |
+| Java 17 | Core programming language |
+| Spring Boot | Backend application development |
+| Spring MVC | Handles web requests and responses |
+| Spring Security | Authentication and authorization |
+| Spring Data JPA | Database operations |
+| Hibernate | Object-relational mapping |
+| Maven | Dependency and build management |
 
-### Frontend Technologies
+### Frontend
 
 | Technology | Purpose |
 |---|---|
-| HTML5 | Structures web pages. |
-| CSS3 | Provides styling and responsive layouts. |
-| JavaScript | Handles client-side interactions. |
-| Thymeleaf | Server-side template rendering. |
+| HTML5 | Structures web pages |
+| CSS3 | Styles the application interface |
+| JavaScript | Handles client-side interactions |
+| Thymeleaf | Renders dynamic HTML pages |
 
 ### Database and Deployment
 
 | Technology | Purpose |
 |---|---|
-| MySQL | Stores users, books, and issue records. |
-| MySQL Connector/J | Connects the application to MySQL. |
-| Docker | Packages the application into a container. |
-| Render | Hosts and deploys the application. |
-| Git | Tracks source-code changes. |
-| GitHub | Stores and manages the project repository. |
+| MySQL | Stores application data |
+| MySQL Connector/J | Connects Java with MySQL |
+| Docker | Containerizes the application |
+| Render | Hosts the application |
+| Git | Version control |
+| GitHub | Source code management |
 
----
-
-## 🗂️ Project Structure
+## Project Structure
 
 ```text
 library-management/
-│
-├── src/
-│   ├── main/
-│   │   ├── java/
-│   │   │   └── com/library/management/
-│   │   │       │
-│   │   │       ├── config/
-│   │   │       │   └── SecurityConfig.java
-│   │   │       │
-│   │   │       ├── controller/
-│   │   │       │   ├── AdminController.java
-│   │   │       │   ├── AdminPageController.java
-│   │   │       │   ├── BookController.java
-│   │   │       │   ├── HomeController.java
-│   │   │       │   ├── IssueController.java
-│   │   │       │   ├── PasswordResetController.java
-│   │   │       │   ├── UserController.java
-│   │   │       │   └── UserPageController.java
-│   │   │       │
-│   │   │       ├── dto/
-│   │   │       ├── exception/
-│   │   │       ├── model/
-│   │   │       ├── repository/
-│   │   │       ├── service/
-│   │   │       │
-│   │   │       └── LibraryManagementApplication.java
-│   │   │
-│   │   └── resources/
-│   │       ├── static/
-│   │       │   └── css/
-│   │       │       └── style.css
-│   │       │
-│   │       ├── templates/
-│   │       │   ├── admin.html
-│   │       │   ├── index.html
-│   │       │   ├── login.html
-│   │       │   ├── register.html
-│   │       │   ├── reset-password.html
-│   │       │   └── user.html
-│   │       │
-│   │       └── application.properties
-│   │
-│   └── test/
-│
-├── .mvn/
-├── Dockerfile
-├── pom.xml
-├── mvnw
-└── mvnw.cmd
+|
+|-- src/
+|   |-- main/
+|   |   |-- java/com/library/management/
+|   |   |   |
+|   |   |   |-- config/
+|   |   |   |-- controller/
+|   |   |   |-- dto/
+|   |   |   |-- exception/
+|   |   |   |-- model/
+|   |   |   |-- repository/
+|   |   |   |-- service/
+|   |   |   |
+|   |   |   |-- LibraryManagementApplication.java
+|   |   |
+|   |   |-- resources/
+|   |       |-- static/css/
+|   |       |-- templates/
+|   |       |-- application.properties
+|   |
+|   |-- test/
+|
+|-- Dockerfile
+|-- pom.xml
+|-- mvnw
+|-- mvnw.cmd
 ```
 
----
-
-## 🚀 Installation and Setup
+## Installation and Setup
 
 ### Prerequisites
 
-Install the following before running the project:
+Make sure the following software is installed:
 
-- JDK 17 or later.
+- Java Development Kit (JDK) 17 or later.
 - MySQL Server.
 - Visual Studio Code or another Java IDE.
 - Git.
 
-### Step 1: Clone the Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/parepallisai59/Library-Management-System.git
 ```
 
-### Step 2: Navigate to the Project Directory
+### 2. Navigate to the Project Directory
 
 ```bash
 cd Library-Management-System/library-management
 ```
 
-### Step 3: Create the MySQL Database
+### 3. Create the Database
 
-Open MySQL and execute:
+Open MySQL and execute the following query:
 
 ```sql
 CREATE DATABASE library_management;
 ```
 
-### Step 4: Configure Database Connection
+### 4. Configure Database Connection
 
-Open:
+Open the `application.properties` file located inside:
 
 `src/main/resources/application.properties`
 
-Configure your MySQL connection:
+Configure the database connection:
 
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/library_management
@@ -298,11 +264,9 @@ spring.datasource.password=YOUR_MYSQL_PASSWORD
 spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
 ```
 
-Replace the username and password with your own database credentials.
+Replace the placeholder values with your MySQL credentials. Do not upload actual database passwords to GitHub.
 
-**Security:** Do not commit real database passwords or secret credentials to GitHub.
-
-### Step 5: Run the Application
+### 5. Run the Application
 
 For Windows PowerShell:
 
@@ -310,88 +274,51 @@ For Windows PowerShell:
 .\mvnw.cmd spring-boot:run
 ```
 
-Alternatively:
+Alternatively, run:
 
 ```bash
 mvn spring-boot:run
 ```
 
-### Step 6: Open in Browser
+### 6. Access the Application
+
+Open your browser and visit:
 
 ```text
 http://localhost:8080
 ```
 
----
-
-## 🐳 Deployment
+## Deployment
 
 The application is containerized using Docker and deployed on Render.
 
-**Deployment workflow:**
+The deployment process involves maintaining the source code in GitHub, building the application using Docker, and hosting the resulting application on Render.
 
-```text
-Developer
-   |
-   v
-Git Repository
-   |
-   v
-GitHub
-   |
-   v
-Render
-   |
-   v
-Docker Build
-   |
-   v
-Deployed Spring Boot Application
-   |
-   v
-Live Web Application
-```
+Live Application: https://library-management-1-ty4o.onrender.com
 
----
+## Learning Outcomes
 
-## 🎓 Learning Outcomes
+Through this project, I gained practical experience in:
 
-Developing this project provided practical experience in:
-
-- Building backend applications using Java and Spring Boot.
-- Understanding layered application architecture.
+- Developing backend applications using Java and Spring Boot.
 - Implementing CRUD operations using Spring Data JPA.
-- Connecting Java applications with MySQL.
-- Developing REST-based backend functionality.
+- Connecting a Java application with a MySQL database.
+- Understanding layered architecture and separation of concerns.
 - Implementing authentication and role-based authorization.
-- Working with DTOs, repositories, and service classes.
+- Developing and integrating REST-based backend functionality.
+- Working with controllers, services, repositories, models, and DTOs.
 - Handling application exceptions.
-- Managing project dependencies using Maven.
+- Managing dependencies using Maven.
 - Using Git and GitHub for version control.
-- Containerizing and deploying an application using Docker and Render.
+- Deploying applications using Docker and Render.
 
----
+## Future Enhancements
 
-## 🔮 Future Enhancements
-
-Potential improvements for future versions include:
+The following improvements can be considered for future versions:
 
 - Advanced book search and filtering.
 - Book availability tracking.
-- Automated overdue notifications.
+- Automated notifications for overdue books.
 - Fine calculation for late returns.
 - Book reservation functionality.
-- Reports and analytics for administrators.
-
----
-
-## 👨‍💻 Author
-
-**Satya Sai Karthikeya Ganesh Parepalli**
-
-- GitHub: https://github.com/parepallisai59
-- LinkedIn: https://linkedin.com/in/satya-sai-karthikeya-ganesh
-
----
-
-⭐ If you find this project useful, consider giving the repository a star!
+- Administrative reports and analytics.
